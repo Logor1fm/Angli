@@ -1,0 +1,1419 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELT Methodology Test Platform — Ағылшын тілін оқыту әдістемесі</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth custom scrollbar & animations */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.55); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
+
+    @keyframes pulseCorrect {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .animate-correct { animation: pulseCorrect 0.35s ease-out; }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-wrong { animation: shakeWrong 0.35s ease-out; }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.76);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-purple-50/50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/60 text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home Button -->
+      <button onclick="goHome()" class="flex items-center gap-3 group text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">ELT Methodology</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ағылшын тілін оқыту әдістемесі</p>
+        </div>
+      </button>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Sound Toggle -->
+        <button id="soundToggle" onclick="toggleSound()" title="Дыбысты қосу/өшіру" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700/80 transition-colors border border-slate-200/70 dark:border-slate-700/70">
+          <svg id="soundOnIcon" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" onclick="toggleTheme()" title="Тақырыпты ауыстыру" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700/80 transition-colors border border-slate-200/70 dark:border-slate-700/70">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-600 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Home Return Button (shown in quiz/results) -->
+        <button id="homeBtn" onclick="confirmGoHome()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700/70 transition-colors">
+          ← Басты бет
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW: HOME / DASHBOARD ==================== -->
+    <section id="homeView" class="space-y-7 animate-fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white p-6 sm:p-8 shadow-2xl shadow-indigo-500/20">
+        <div class="absolute -right-12 -top-12 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-16 w-72 h-72 bg-purple-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Толық база: 289 бірегей сұрақ • 6 бөлім
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Ағылшын тілін оқыту әдістемесі бойынша тест
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base">
+              Барлық сұрақтар 50 сұрақтан 6 бөлімге бөлінген. Әрбір тест кезінде жауап нұсқалары автоматты түрде араластырылады!
+            </p>
+          </div>
+
+          <!-- Overall Stats Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center">
+              <div id="statMastered" class="text-2xl font-extrabold">0/289</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Меңгерілгені</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center">
+              <div id="statAvgScore" class="text-2xl font-extrabold">0%</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Орташа нәтиже</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center">
+              <div id="statMistakes" class="text-2xl font-extrabold text-rose-200">0</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Қателер</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 text-center">
+              <div id="statBookmarks" class="text-2xl font-extrabold text-amber-200">0</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Бетбелгілер</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selector & Quick Actions -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Study / Exam Toggle -->
+        <div class="inline-flex p-1.5 rounded-2xl glass border border-slate-200/80 dark:border-slate-700/80 self-start">
+          <button id="modeStudyBtn" onclick="setGlobalMode('study')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+            📖 Оқу режимі
+          </button>
+          <button id="modeExamBtn" onclick="setGlobalMode('exam')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            ⏱ Емтихан режимі
+          </button>
+        </div>
+
+        <!-- Special Mode Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="startRandomQuiz()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md shadow-emerald-500/20 transition-all active:scale-95 flex items-center gap-2">
+            <span>🎲</span> Кездейсоқ 50
+          </button>
+          <button onclick="startMistakesQuiz()" id="mistakesBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition-all active:scale-95 flex items-center gap-2">
+            <span>🛠</span> Қатемен жұмыс (<span id="mistakesCountBadge">0</span>)
+          </button>
+          <button onclick="startBookmarksQuiz()" id="bookmarksBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 transition-all active:scale-95 flex items-center gap-2">
+            <span>⭐</span> Бетбелгілер (<span id="bookmarksCountBadge">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch(this.value)"
+          placeholder="Сұрақ немесе жауап бойынша іздеу... (мысалы: Suggestopedia, scanning, grammar)"
+          class="w-full pl-12 pr-10 py-3.5 rounded-2xl glass border border-slate-200/80 dark:border-slate-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/60 placeholder:text-slate-400 transition-all"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          ✕
+        </button>
+      </div>
+
+      <!-- Search Results Panel -->
+      <div id="searchResultsPanel" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-600 dark:text-slate-300">
+            Іздеу нәтижелері (<span id="searchCount">0</span>)
+          </h3>
+        </div>
+        <div id="searchResultsList" class="grid gap-3 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 6 Block Cards -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold tracking-tight">Тест бөлімдері</h3>
+          <button onclick="openResetModal()" class="text-xs font-medium text-slate-400 hover:text-rose-500 transition-colors">
+            Прогресті тазалау
+          </button>
+        </div>
+        <div id="blocksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: QUIZ INTERFACE ==================== -->
+    <section id="quizView" class="hidden max-w-4xl mx-auto space-y-5 animate-fade-in">
+      <!-- Top Quiz Bar -->
+      <div class="glass rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="quizTitleBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+            1-бөлім
+          </span>
+          <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Оқу режимі
+          </span>
+          <span id="streakBadge" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            🔥 <span id="streakCount">0</span> қатар
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Timer -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="quizTimer">00:00</span>
+          </div>
+
+          <!-- Grid Drawer Toggle -->
+          <button onclick="toggleNavigator()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5">
+            <span>☰</span> Сұрақтар
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span>Сұрақ <strong id="currentQuestionNum" class="text-slate-900 dark:text-white">1</strong> / <span id="totalQuestionsNum">50</span></span>
+          <span id="answeredProgressText">Жауап берілді: 0</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 transition-all duration-300 rounded-full" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="glass rounded-3xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 shadow-xl shadow-slate-900/5 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <span id="originalQNumber" class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">№1</span>
+            <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug">
+              Question text loads here...
+            </h2>
+          </div>
+
+          <!-- Bookmark Button -->
+          <button id="bookmarkBtn" onclick="toggleCurrentBookmark()" title="Бетбелгіге қосу" class="shrink-0 p-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-900/20 transition-colors border border-slate-200/70 dark:border-slate-700/70">
+            <svg id="bookmarkIcon" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Options List -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Options generated by JS -->
+        </div>
+
+        <!-- Instant Feedback Box (Study Mode) -->
+        <div id="feedbackBox" class="hidden p-4 rounded-2xl text-sm font-medium border"></div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Алдыңғы
+        </button>
+
+        <span class="hidden sm:inline text-[11px] text-slate-400">
+          Пернетақта: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">1-5</kbd> таңдау • <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">Enter</kbd> келесі
+        </span>
+
+        <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+          Келесі →
+        </button>
+        <button id="finishBtn" onclick="finishQuiz()" class="hidden px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-lg shadow-emerald-500/25 transition-all active:scale-95">
+          Аяқтау ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RESULTS ==================== -->
+    <section id="resultsView" class="hidden max-w-4xl mx-auto space-y-6 animate-fade-in">
+      <!-- Score Hero Card -->
+      <div class="glass rounded-3xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center gap-8">
+        <!-- Circular SVG Progress -->
+        <div class="relative w-40 h-40 shrink-0">
+          <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="10" fill="none" class="text-slate-200 dark:text-slate-800" />
+            <circle id="scoreCircle" cx="60" cy="60" r="52" stroke="url(#scoreGrad)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="326.73" class="transition-all duration-1000 ease-out" />
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="resultPercent" class="text-3xl font-extrabold">0%</span>
+            <span id="resultGrade" class="text-xs font-bold text-indigo-500 mt-0.5">—</span>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="flex-1 text-center md:text-left space-y-4">
+          <div>
+            <span id="resultBlockTitle" class="text-xs font-bold uppercase tracking-wider text-indigo-500">Нәтиже</span>
+            <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold mt-1">Керемет нәтиже!</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+              <div id="resultCorrect" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Дұрыс</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20">
+              <div id="resultWrong" class="text-xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Қате</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+              <div id="resultTime" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">00:00</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Уақыт</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-1">
+            <button onclick="retryCurrentQuiz()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all">
+              🔄 Қайта тапсыру
+            </button>
+            <button id="retryWrongBtn" onclick="retryWrongFromResults()" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-md transition-all">
+              🛠 Тек қателерін тапсыру
+            </button>
+            <button onclick="goHome()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-all">
+              Басты бетке
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-base font-bold">Жауаптарға шолу</h3>
+        <div class="flex gap-1.5 p-1 rounded-xl glass border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold">
+          <button onclick="filterReview('all')" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Барлығы</button>
+          <button onclick="filterReview('wrong')" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white">Қателер</button>
+          <button onclick="filterReview('correct')" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white">Дұрыс</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- ==================== QUESTION NAVIGATOR DRAWER ==================== -->
+  <div id="navigatorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="glass w-full max-w-lg rounded-3xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-2xl space-y-5 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">Сұрақтар навигаторы</h3>
+        <button onclick="toggleNavigator()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span> Ағымдағы</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Дұрыс</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Қате</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500"></span> Белгіленген</span>
+      </div>
+      <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL (NO alert/confirm) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="glass w-full max-w-sm rounded-3xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-2xl space-y-5 text-center animate-fade-in">
+      <h3 id="confirmTitle" class="font-bold text-lg">Растау</h3>
+      <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400"></p>
+      <div class="flex gap-3 justify-center">
+        <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+          Бас тарту
+        </button>
+        <button id="confirmOkBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors">
+          Иә, растаймын
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-2xl animate-fade-in"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 289 UNIQUE QUESTIONS (FIRST VARIANT IS ALWAYS THE CORRECT ANSWER)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      ["An approach in foreign language teaching is chosen according to:", "aim of teaching", "method of teaching", "techniques used in teaching", "classroom management", "qualifications of the teacher"],
+      ["A method in foreign language teaching is based on:", "approach", "textbook", "syllabus", "techniques of teaching", "authentic teaching materials"],
+      ["Which of the following documents contains the content of teaching English:", "Syllabus", "Unit plan", "Daily plan", "Curriculum", "Teacher’s book"],
+      ["The principle of communicative approach requires:", "creating real-life situations", "learning by heart", "writing dictations", "repeating after the teacher", "mechanical drill"],
+      ["According to the structural view of the language the aim of language learning is to:", "master the elements of the language system", "learn different types of reading", "develop learner’s mental abilities", "teach creative writing", "develop critical thinking"],
+      ["According to the interactional view language is:", "tool for communication", "set of rules", "set of structures", "rule-governed behavior", "set of models"],
+      ["The aim of teaching writing as a communicative activity is:", "conveying of a message to the reader", "teaching correct spelling of the English words", "vocabulary practice", "grammar practice", "handwriting and punctuation"],
+      ["Which of the following competences writing does NOT include:", "use of correct rhythm and articulation", "grammatical competence", "sociolinguistic competence", "discourse competence", "strategic competence"],
+      ["Which of the following does NOT belong to pre-writing activities:", "self-editing", "brainstorming", "planning", "generating ideas", "discussion and debate"],
+      ["Which of the following does NOT characterize the process approach to teaching writing:", "imitate model text", "ideas as starting point", "more than one draft", "emphasis on creative process", "reader is emphasized"],
+      ["Which of the following does NOT belong to the product approach to teaching writing:", "emphasis on creative writing", "imitate model text", "individual", "emphasis on end product", "one draft"],
+      ["The main ways of introducing new grammar items are:", "inductive, deductive, guided participatory", "inductive, communicative", "communicative, direct", "implicit, inductive", "explicit, inductive"],
+      ["To facilitate learner’s learning the teacher must observe the rule:", "one difficulty at a time", "make learners repeat many times", "make learners learn by heart", "the more learners imitate the better", "read more aloud"],
+      ["The most characteristic feature of inductive grammar explanation is:", "it rejects the need of formal grammar analysis", "it requires translation", "it rejects learning by heart", "it guarantees conscious learning", "it designates a passive role on the part of the learners"],
+      ["The most characteristic feature of deductive grammar explanation is:", "direct teacher explanations are followed by related exercises", "students can acquire language naturally", "learners discover rules for themselves", "interaction takes place before explanation", "the teacher’s role is rather passive"],
+      ["Learning is:", "a dynamic and interactive process", "memorizing and imitating", "repeating and learning by heart", "copying many texts", "retelling and rewriting"],
+      ["Speaking as a communicative activity is:", "production", "reproduction", "articulation", "repetition", "reception"],
+      ["Listening comprehension as a communicative activity is:", "reception", "production", "reproduction", "practice", "presentation"],
+      ["Writing as a communicative activity is:", "production", "copying", "grammar practice", "vocabulary practice", "making up dialogues in writing"],
+      ["Whole language participatory guided approach", "stresses the functional significance of the structure", "focuses the learner’s attention on the form first of all", "requires learning rules by heart", "offers many exercises consisting of disconnected sentences", "makes learning by heart necessary"],
+      ["In the communicative approach the language is mastered", "through its function", "by memorizing", "in learning patterns", "with the help of drill", "through reading"],
+      ["Which of the following problems the teacher does NOT have to cope with in teaching pronunciation:", "learner’s penmanship", "discrimination", "articulation", "intonation", "integration"],
+      ["The final aim of foreign language teaching at school is:", "cross-cultural communication", "teaching speaking", "language competence", "teaching oral communication", "teaching reading and speaking"],
+      ["Which method is characterized by the use of translation of reading passages:", "Grammar-translation method", "silent way", "TPR", "Suggestopedia", "Audio-lingual method"],
+      ["Which principle belongs to special methodological principles:", "communicative approach", "conscious approach", "consecutiveness", "durability", "visualization"],
+      ["Which method is based on G. Losanov’s theory:", "Suggestopedia", "Silent way", "TPR", "Community language learning", "Communicative approach"],
+      ["In which method the frequent use of commands is considered beneficial to language learning:", "TPR", "Silent way", "Audio-lingual method", "Communicative approach", "Community language learning"],
+      ["Foreign language teaching methodology is a branch of:", "didactics", "psychology", "linguistics", "philology", "behaviorism"],
+      ["Choose the most appropriate technique for communicative teaching:", "simulation and role-plays", "grammar analysis", "drills", "close to the text retelling", "learning by heart"],
+      ["Which technique is used most often in the audio-lingual method:", "drill", "translation", "grammar analysis", "reading aloud", "work with a dictionary"],
+      ["Supplementary teaching aids and materials do NOT include:", "textbook", "dictionary", "computer", "interactive board", "CD"],
+      ["All the ways of presenting new words are combined into two large groups:", "direct and translation", "list of words and translation", "reading and using a dictionary", "reading and learning by heart", "grouping and filling in the blanks"],
+      ["Visual techniques of presenting new lexical units do NOT include:", "translation", "demonstration of pictures", "use of body language", "demonstration of objects", "use of video"],
+      ["Verbal techniques of presenting new lexical units do NOT include:", "translation", "video", "use of synonyms", "use of word-building elements", "use of context"],
+      ["Translation as a way of presenting new lexical units can be of:", "two types", "three types", "one type", "four types", "five types"],
+      ["Which factor is NOT taken into consideration while choosing the way of presentation of new lexical units:", "the time of the day", "the meaning of the word", "the number of pupils in the group", "the age of the pupils", "the stage of teaching"],
+      ["The best technique to present the word “doll” will be:", "demonstrating a toy", "translation", "using a dictionary", "writing the word on the board", "giving a synonym"],
+      ["The best technique to present the word “blind” will be to:", "give a definition", "write on the board", "listen to it", "repeat many times", "write down in the vocabulary"],
+      ["The influence of the mother tongue on learning a foreign language is called:", "interference", "inference", "integration", "integrity", "interchange"],
+      ["The aim of pre-listening activities is to:", "prepare learners for listening comprehension", "introduce unknown words", "explain new grammar", "prepare visual aids", "write questions on the board"],
+      ["Teaching listening comprehension can be integrated with teaching:", "all mentioned", "speaking", "writing", "reading", "vocabulary"],
+      ["Which of the following is NOT used in listening comprehension:", "spelling", "selecting the cues necessary for comprehension", "guessing", "comparing", "generalizing"],
+      ["Which of the following does NOT belong to “top-down” processing:", "combining sounds to form words", "summarizing the text", "analyzing the idea", "generalizing the plot", "comparing the ideas"],
+      ["The competence to use guessing strategies to compensate for missing knowledge is called:", "strategic", "grammatical", "sociolinguistic", "discourse", "cultural"],
+      ["Choose the best definition of reading:", "communication from the writer to the reader", "recognition of words, sentences", "articulation of the words of the text", "perception of printed material", "recognition of language forms"],
+      ["The way we read is influenced by:", "purpose of reading", "number of unknown words", "the length of the text", "style of the text", "language learning"],
+      ["Reading as a process is:", "interactive", "passive", "fast", "one-sided", "articulation"],
+      ["Which skill is LEAST important in teaching efficient reading:", "using a dictionary", "using guessing strategies", "reading in meaningful units", "scanning", "prediction"],
+      ["What do we call the transition from supervised learning in the classroom to real-life use of the skill:", "transfer of skills", "interference", "language usage", "making choices", "producing the right meaning"],
+      ["Which of the reading strategies is LEAST effective:", "ask my teacher for help whenever I meet an unknown word", "find the sentence that contains the main idea", "look at titles, subtitles, pictures and other visuals before reading", "use different reading strategies to read different types of texts", "start reading without panicking"],
+      ["Which of the reading strategies is most effective:", "create some questions for myself before I read, which I think or hope the text will answer", "read each word carefully in order to understand the text", "say words quietly to myself", "use my finger to help my eyes follow lines of the text", "ask my teacher for help whenever I meet an unknown word"],
+      ["A task is:", "a classroom activity whose focus is on communication", "an exercise done in writing", "an activity that involves manipulation of the forms of the language", "repetitive oral practice of a language item", "sentence transformation"],
+      ["A drill is:", "repetitive oral practice of a language item", "activity whose focus is on meaning", "reaching some consensus on an issue", "solving a problem", "persuading someone to do something"],
+      ["An exercise:", "involves the controlled manipulation of language", "is done in pairs or in small groups", "requires learners to interact with one another", "is debating a topical issue", "is problem solving"],
+      ["Which comes THIRD in grammar practice from accuracy to fluency:", "meaningful drills", "awareness", "controlled drills", "guided, meaningful practice", "free discourse"],
+      ["Which comes last in grammar practice from accuracy to fluency:", "free discourse", "discourse composition", "meaningful drills", "awareness", "controlled drills"],
+      ["Which of the following criteria is against using a textbook:", "the topics in the textbook may not be relevant or interesting for your class", "a textbook is the cheapest way of providing learning material for each learner", "the textbook can provide useful guidance and support for teachers", "a textbook provides a clear framework", "a textbook is a convenient package"],
+      ["Which of the following principles is NOT used in humanistic education:", "thought and reasoning on the part of the learners are rejected", "personal growth is one of the primary goals of education", "the development of human values", "learners should be actively involved in the learning process", "behaviors that cause anxiety or stress should be avoided"],
+      ["A lesson plan is:", "an outline for a lesson", "a unit plan", "unit syllabus", "sequence of materials", "teacher’s assumption"],
+      ["What do we mean by the word “vocabulary” when we speak about “teaching vocabulary”?", "lexical units that learners acquire during the course of studies", "a Russian-English or Kazakh-English dictionary", "a separate text-book", "a list of words at the end of some book", "a note-book in which learners write down the words new for them"],
+      ["The best technique to present the word “flower” is", "demonstrating a picture (or a flower)", "translation", "using a dictionary", "giving an antonym", "writing the word on the board"],
+      ["To teach a new word means to teach", "all these aspects", "its spelling", "its meaning", "its usage", "its pronunciation and grammatical forms"],
+      ["The reason why we remember some words better than others", "all these reasons", "the nature of the words themselves", "under what circumstances they are learnt", "the method of teaching", "how they are grouped and linked with each other"],
+      ["What method is characterized by musical accompaniment?", "Suggestopedia", "Silent way", "Community language learning", "Audio-lingual", "TPR"],
+      ["Which method uses commands in foreign language teaching?", "TPR", "Suggestopedia", "Silent way", "Audio-lingual", "Communicative approach"],
+      ["Total Physical Response is a teaching strategy that develops", "students’ listening skills", "writing skills", "reading skills", "speaking skills", "pronunciation habits"],
+      ["What method is characterized by teacher’s being silent?", "Silent way", "Audio-lingual", "Suggestopedia", "Community language learning", "TPR"],
+      ["Which of the following DOESN’T belong to the supplementary teaching materials?", "textbook", "audio tapes", "grammar reference", "reader", "video"],
+      ["Which of the following is NOT for learners’ use?", "teacher’s book", "textbook", "workbook", "reader", "audio cassettes"],
+      ["Which of the following DOESN’T belong to verbal techniques of presenting new lexical units?", "translation", "situation", "use of synonyms", "use of antonyms", "definition"],
+      ["What CAN’T the textbook provide for learners?", "models of pronunciation", "lexical material", "grammatical material", "texts for reading", "activities for developing speaking skills"],
+      ["Fill in the blanks with the most appropriate:", "habit; activity", "habit; instruction", "skill; activity", "skill; behaviour", "skill; habit"],
+      ["The content of teaching depends on", "aims of teaching", "teacher’s qualification", "learners’ attitude", "learners’ mood", "teacher’s choice"],
+      ["Which of the following CANNOT be found in a textbook?", "dictionary", "grammar reference", "vocabulary", "tape scripts", "texts"],
+      ["Teaching English pronunciation includes", "teaching phonemes, combinations of phonemes, intonation", "teaching morphology", "teaching syntax", "teaching retelling", "teaching modeling"],
+      ["For teaching purposes and taking into account interference we can divide the sounds of the target language into", "three groups", "four groups", "two groups", "five groups", "six groups"],
+      ["Pronunciation at school is taught", "in integration with teaching language material and skills", "in isolation", "only for one month", "once a week", "by learning poems by heart"],
+      ["An approach in language teaching is", "a set of assumptions about the nature of language teaching/learning", "one of the methods of teaching and learning a foreign language", "a number of connected techniques of teaching a subject", "the way the language is structured linguistically", "pedagogical theory put into teaching practice"],
+      ["Language from the mentalist point of view is", "a rule-governed behaviour", "a tool for communication", "a set of habits", "patterns and models", "oral and written communication"],
+      ["Language from the behaviourist point of view is", "a set of habits", "a tool for communication", "rule-governed behaviour", "interaction", "programmed material"],
+      ["Language from the point of view of cognitivism is", "a system acquired through active mental processing and understanding", "a tool for communication", "models and patterns", "a set of habits", "grammar, vocabulary, pronunciation"],
+      ["Which of the following roles the learner DOESN’T perform in cognitive methodology?", "lobotomized parrot", "processor", "active participator", "initiator", "problem solver"],
+      ["The instructional materials do NOT do one of the following things", "interfere with the learning process", "specify subject matter content", "define or suggest the intensity of coverage for syllabus items", "define the day-to-day learning objectives", "specify the time, attention and detail particular items or tasks require"],
+      ["Teaching English pronunciation includes teaching", "phonemes and intonation", "morphology and syntax", "syntax and reading rules", "retelling and repeating", "modeling and reproduction"],
+      ["What is grammar?", "a set of rules that define how words are combined to form meaningful sentences", "a list of verbs in different forms", "a number of parts of speech", "a number of structures", "description of the language"],
+      ["Explicit way of presenting grammar is:", "deductive", "inductive", "whole language approach", "step by step", "in chunks"],
+      ["Implicit way of presenting grammar is:", "inductive", "deductive", "translation", "through reading aloud", "with the help of tables"],
+      ["In presenting grammar with a whole text the lesson highlights first of all", "the meaning and usage of the new grammatical structure", "the form of the new grammatical structure", "the pronunciation of the new grammatical structure", "the spelling of the new grammatical structure", "the new vocabulary"],
+      ["Which of the following principles does NOT belong to Whole Language Teaching?", "deductive way of presenting new grammar", "language is language only when it is whole", "importance of comprehensible input", "the use of authentic texts", "focus on meaning and usage first of all"],
+      ["Which of the following does NOT belong to the traditional approach to teaching grammar?", "students participate in problem-solving process", "little teacher/student interaction", "students are passive learners", "explicit explanation of grammar", "interaction is supposed to take place after the explanation and plenty of structural manipulations of elements"],
+      ["Which comes first in grammar practice from accuracy to fluency?", "awareness", "guided, meaningful practice", "free discourse", "controlled drills", "free sentence composition"],
+      ["The role of the teacher in explicit grammar instruction", "direct and dominating", "a guide", "a counselor", "teacher and learners collaborate", "the teacher organizes and monitors the learners’ work"],
+      ["Which of the following techniques DOESN’T belong to whole language teaching?", "explanation of the rule", "interesting story", "recorded authentic listening segment", "demonstration of a real-life situation", "conversation"],
+      ["Analyzing structures and applying rules are common practices of", "grammar-translation approach", "communicative approach", "silent way", "whole language approach", "contextualized teaching"],
+      ["The main difficulty in learning a foreign language is:", "switching off from the L1 structure to L2 structure", "learning the necessary number of lexical units", "remembering all the details of grammar", "mastering pronunciation", "learning the subjunctive mood and modal verbs"],
+      ["The main steps in teaching grammar can be represented by the following three letters:", "p p p", "p p c", "a b c", "d p p", "t p p"],
+      ["Which of the teaching steps comes first in using Conversation to elicit grammar rules?", "look at the Conversation", "elicit language from the Conversation", "elicit the rule", "write the rule on the board", "set the scene"],
+      ["Which of the teaching steps comes first in using Grammar Focus to elicit grammar rules?", "look at the Grammar Focus box", "write the rule on the board", "check comprehension", "elicit the rule", "draw attention to the word in the box"],
+      ["Which comes last in grammar practice from accuracy to fluency?", "free discourse", "controlled drills", "meaningful drills", "awareness", "free sentence composition"],
+      ["What was ‘turned up’ to grammar in the grammar-translation method?", "vocabulary", "pronunciation", "phonetics", "translation", "intonation"],
+      ["In grammar-translation method exercises were limited to:", "translation", "writing", "listening", "testing", "pronunciation"],
+      ["According to the grammar-translation method the best way to say a sentence in a foreign language is to start from:", "sentence in the mother tongue", "substitution table", "selected word-group", "rule in correct articulation", "filmstrip"],
+      ["What is considered to be universal according to the grammar-translation method?", "syntax", "sounds", "morphemes", "words", "intonation"],
+      ["What is considered to be peculiar according to the grammar-translation method?", "sounds", "sentences", "parts of speech", "syntax", "intonation"],
+      ["What is to be learned as exceptions according to the grammar-translation method?", "patterns of a foreign language", "a system of skills", "syntactical structures", "graphic forms", "a system of habits"],
+      ["What is the essential teaching aid according to the grammar-translation method?", "textbook", "visuals", "teacher", "learner", "schedule"],
+      ["What are the primary objectives according to the grammar-translation method?", "mastery of reading and writing", "knowledge of foreign morphemes", "insistence on grammatical analysis", "mastery of speaking and listening", "knowledge of vocabulary"],
+      ["In the grammar-translation method what was grammar identified with?", "logic", "skills", "translation", "means of communication", "competence"],
+      ["What is the main purpose of teaching a foreign language according to the direct method?", "practical mastery of the language", "knowledge of foreign morphemes", "insistence on grammatical analysis", "the use of translation", "knowledge of vocabulary"],
+      ["Which of the features given does NOT characterize the direct method?", "the deductive approach to teaching grammar", "developing speaking skills", "restricted application of translation", "great care in teaching pronunciation", "topical arrangement of linguistic material"],
+      ["What is the only scientific principle applied to the selection of study material in the direct method?", "topical", "grammatical", "phonetic", "real-life", "conventional"],
+      ["Providing the learners with a wide choice of model sentences is a characteristic feature of:", "Palmer’s method", "West’s method", "Fries’ method", "Sweet’s method", "Walter’s method"],
+      ["Which of the given items is NOT one of the ‘five evils’ to which, according to Palmer, learners are subject?", "restricted use prepositions", "literal translation from the mother tongue", "artificial separation of words", "non-recognition of group-words", "preference for strong forms"],
+      ["Which of the following is NOT one of the learning process stages according to Palmer?", "imitative work", "receptive work", "receptive-imitative work", "conventional conversation", "normal conversation"],
+      ["Who does the following quotation belong to: ‘Learning a language has a beginning, but no end’?", "Palmer", "West", "Fries", "Sweet", "Walter"],
+      ["Which of the sub-stages does NOT belong to Palmer’s receptive work?", "repetition exercises", "subconscious comprehension", "conscious comprehension", "exercises in fulfillment of instructions", "‘yes’ and ‘no’ work"],
+      ["In teaching a foreign language what does West propose to begin with?", "reading", "phonetics", "writing", "speaking", "listening"],
+      ["According to West, which aspect of a language is the easiest one?", "reading", "phonetics", "writing", "speaking", "listening"],
+      ["Which way of presenting new grammar material is used in the direct method?", "inductive", "whole-language", "explicit", "deductive", "holistic"],
+      ["Which system is considered a secondary derivative one according to the audio-lingual method?", "writing", "speaking", "phonetics", "grammar", "listening"],
+      ["What teaching aid is supposed to be the main one according to the audio-lingual method?", "tape-recorded speech", "textbook", "objects", "teacher’s gestures", "dictionary"],
+      ["What name did Fries give his approach?", "oral", "inductive", "deductive", "the whole-language", "the pattern-practice"],
+      ["Which theory states that learning is a mechanical process of habit formation and proceeds by means of the frequent reinforcement of a stimulus-response sequence.", "behaviorism", "mentalism", "cognitivism", "conservatism", "habitualism"],
+      ["What process should be rule-governed according to Chomsky?", "thinking", "listening", "writing", "speaking", "habit-formation"],
+      ["Which theory states that we learn by thinking about and trying to make sense of what we see, feel, and hear.", "cognitivism", "behaviorism", "mentalism", "conservatism", "habitualism"],
+      ["Which theory of language teaching considers the similarities and differences in the stylistic uses of items in the first and second language and in form-function relationships.", "communicative language teaching", "cognitive language teaching", "behaviorist language teaching", "mentalist language teaching", "habit-formation language teaching"],
+      ["The use of activities, in which learners work on the same task, but each learner has different information needed to complete the task is a feature of:", "communicative language teaching", "comprehensive language teaching", "cognitive code theory", "audio-lingual language teaching", "silent way"],
+      ["Repetitive drill is a characteristic feature of:", "behaviorist theory", "mentalist theory", "cognitive-code theory", "Universal hypothesis theory", "holistic theory"],
+      ["What is NOT implied under cognitive processes?", "repetitive drill", "recognition of form", "perception of meaning", "relations of universals and particulars", "generalization"],
+      ["In formal cooperative learning teachers do NOT do one of the following:", "deliver the lesson as a lecture without any group work", "specify the objectives for the lesson", "assess students’ learning", "explain the task", "monitor students’ learning"],
+      ["Who makes decisions on the size of groups, the roles the students will be assigned, the materials needed in formal cooperative learning?", "teacher", "students", "parents", "school principal", "school board"],
+      ["Students work together to achieve shared learning goals and to complete jointly specific tasks and assignments in:", "cooperative learning", "skills-centered learning", "learning-centered learning", "Soviet methodology learning", "cognitive-code learning"],
+      ["Long-term, heterogeneous cooperative learning groups with stable membership are:", "cooperative base groups", "cooperative social groups", "cooperative time groups", "cooperative unit groups", "cooperative project groups"],
+      ["Cooperative learning is a good solution of problems that arise in:", "heterogeneous classes", "homogeneous classes", "pre-elementary classes", "post-graduate classes", "experimental classes"],
+      ["What approach appeared because of the lack of subject texts in the mother tongue?", "skills-centered approach", "learning-centered approach", "task-based approach", "habit-formation approach", "success and its reward approach"],
+      ["The emphasis on enabling the learners to achieve what they can within the given constrains is laid in:", "process-oriented approach", "learning-centered approach", "task-based approach", "success and its reward approach", "habit-formation approach"],
+      ["What precedes learning according to learning-centered methodology?", "comprehension", "practical mastery", "theoretical background", "philosophical views", "visualization"],
+      ["Which of the factors is important in learning-centered methodology?", "language processing activity", "psycho-motor activity", "muscles activity", "physical activity", "mental activity"],
+      ["Who makes decisions during the process of developing and using a network of knowledge according to learning-centered methodology?", "learners", "parents", "teacher", "school principal", "school board"],
+      ["What kind of knowledge should be actively exploited in learning-centered methodology?", "knowledge of communication", "knowledge of the first language", "knowledge of the proficiency level", "knowledge of the Universal Grammar", "knowledge of the outer world"],
+      ["According to learning-centered methodology the teachers do NOT develop positive emotions by:", "giving sufficient home task", "using pair and group work", "valuing attitude, aptitude, and ability", "giving students time to think", "putting less emphasis on the product"],
+      ["According to learning-centered methodology who creates an internal system of L2?", "learner", "teacher", "peer group", "program advisor", "class mate"],
+      ["Which of the options listed below CANNOT solve the problems that arise in groups of learners with different levels of proficiency and aptitude?", "inflexible tasks", "individually tailored teaching", "materials-oriented differentiation", "group teaching", "flexible tasks"],
+      ["Which of the features given CANNOT characterize a flexible activity?", "help from the teacher", "choice", "quantity", "sophistication", "roles of different difficulty"],
+      ["Both low and high proficiency students should be able to carry out (some part of) a task according to:", "use-of-flexible tasks approach", "skills-centered approach", "learning-centered approach", "cognitive-code approach", "behaviorist approach"],
+      ["Which one of the listed below CANNOT be included into flexible resources?", "games", "stories", "pictures", "music", "realia"],
+      ["What underlies any language behavior according to the Skills-Centered Approach?", "learners’ skills and strategies", "teacher’s input", "linguistic environment", "learners’ background knowledge", "aptitude and ambitions"],
+      ["What are the two problems that any skill-centered approach student faces?", "time and experience", "money and personal interests", "teacher and group relationship", "pressure and devotion", "sense and sensibility"],
+      ["The objective of Suggestopedia is to", "accelerate the process of understanding and to use the language for communication", "read the subject texts in the language and translate them into the mother tongue", "exchange opinions on the classroom activities", "use flexible tasks and flexible materials", "comprehend linguistic units by scheming through texts"],
+      ["The factor which is NOT essential in the process of using the TL according to Suggestopedia is", "extensive use of computer technology", "relaxed learning environment", "Baroque music", "desuggestion of learners’ psychological barriers", "learners’ childish behavior"],
+      ["The method is called Suggestopedia because learners are suggested", "to the material being learned", "their behavior styles", "to bring their ideas into the classroom", "to do different types of oral activities", "affirmative style of their utterances"],
+      ["The subconscious or conscious processes by which a language other than the mother tongue is learned in a natural or tutored setting are referred to as:", "second language acquisition", "second language competence", "error analysis", "interface position", "interference"],
+      ["The central focus in Second Language Acquisition research has been on how L2 learners acquire:", "grammar", "vocabulary", "intonation", "speaking skills", "writing skills"],
+      ["The comprehension and production of language constitute:", "performance", "accuracy", "competence", "intake", "input"],
+      ["Situational factors influence:", "the linguistic input and learners' strategies", "the grammar of the foreign language", "learners’ mother tongue", "a common set of mechanisms", "a range of grammatical morphemes"],
+      ["The linguistic environment in which learning takes place consists of:", "the situation and the input", "the main source of information", "learning and using a L2", "Error Analysis and longitudinal studies", "developmental-type errors"],
+      ["Age, aptitude and intelligence, motivation and needs, personality and cognitive style are:", "learner differences", "communication strategies", "contrastive pragmatics", "implicational universals", "learning strategies"],
+      ["Learning strategies, production strategies and communication strategies are:", "general ones", "linguistic ones", "universal ones", "cognitive ones", "obligatory ones"],
+      ["The input in SLA is:", "the data the learner must use to determine the rules of the language", "the learner's mental abilities to learn a foreign language", "research procedure used to investigate classroom communication", "old habits which get in the way of learning new habits", "mental capacities for acquiring a language"],
+      ["What is a “natural” route of development?", "learning the grammar of the L2 in a fixed order", "gaining more experience of the language", "the L2=L1 hypothesis", "the Contrastive Analysis hypothesis", "negative transfer"],
+      ["Declarative and procedural are:", "two types of L2 knowledge", "means of cracking the code", "inter-organism perspectives", "intra-organism perspectives", "input and intake"],
+      ["Procedural knowledge can be subdivided into:", "social and cognitive components", "production and reception", "communication and learning strategies", "strategy types and strategy tokens", "planning and realization"],
+      ["Learner strategies can be divided into:", "learning, production, and communication", "strategies involved in reception", "goal, production plan, realization", "process, strategy, and principle", "production and reception"],
+      ["L2 proficiency depends on:", "Personal and general factors", "attitudes to teaching materials", "individual learning techniques", "personality characteristics", "individual and group/classroom learning"],
+      ["That part of the input which is processed or ‘let in’ by the learner is:", "intake", "interaction", "feedback", "output", "outtake"],
+      ["The discourse jointly constructed by the learner and his interlocutors is:", "interaction", "feedback", "output", "intake", "outtake"],
+      ["How many views so far are there on the role of input in language development?", "three", "two", "four", "five", "six"],
+      ["Habit-formation in SLA is:", "the behaviorist theory", "the interlanguage theory", "the nativist theory", "the cognitive theory", "the mentalist theory"],
+      ["According to the … errors serve as evidence of the learner’s active contribution to acquisition", "cognitive theory", "behaviorist theory", "interlanguage theory", "nativist theory", "mentalist theory"],
+      ["Formal instruction influences:", "the rate/success of SLA", "the acquisitional route", "natural settings", "spontaneous communication", "interaction"],
+      ["How many positions have been advanced to explain classroom SLA?", "three", "two", "four", "five", "six"],
+      ["Pictures, stories and games are important sources of interest for:", "children", "adults", "heterogeneous learners", "homogeneous learners", "adolescents"],
+      ["What kind of phenomenon is motivation?", "learner-centered", "situation-centered", "goal-centered", "course-centered", "place-centered"],
+      ["Extrinsic and intrinsic can be:", "motivation", "phenomenon", "Language learning", "learning clues", "purposes of study"],
+      ["The process responsible for language interference is called:", "language transfer", "language reinforcement", "cognitive perspective", "linguistic constraints", "Contrastive Analysis"],
+      ["Feedback, in terms of teaching in general, has two main components:", "assessment and correction", "visible and invisible benefits", "plan and product", "goals and achievement", "process and result"],
+      ["The specific ability a learner has for learning a second language.", "aptitude", "avoidance", "attitude", "acquisition", "accuracy"],
+      ["The types of ‘formulaic speech’ are:", "routines and patterns", "themes and topics", "notions and definitions", "tables and substitutions", "synonyms and antonyms"],
+      ["The means by which the learner forms hypotheses by attending to input.", "inferencing", "transition", "option", "competing", "translating"],
+      ["Theory of language learning emphasizing the learner's innate mental capacities for acquiring a language, and minimizing the contribution of the linguistic environment", "mentalism", "behaviorism", "cognitivism", "pragmatism", "idealism"],
+      ["The speed at which the learner develops his L2 proficiency.", "rate of acquisition", "communicative competence", "acquisition device", "linguistic competence", "route of acquisition"],
+      ["The examples of representative samples of natural languages with features that are common to all these languages.", "typological universals", "linguistic universals", "pragmatic universals", "subconscious universals", "optional universals"],
+      ["A set of general principles that apply to all languages rather than a set of particular rules", "universal grammar", "linguistic grammar", "social grammar", "general grammar", "common grammar"],
+      ["Learners’ different use of their linguistic knowledge.", "variability", "structurability", "synthesability", "communicability", "pragmatability"],
+      ["When language users are attending to what they wish to communicate rather than to how, and when they are performing spontaneously, they call upon their", "vernacular style", "optimal style", "environmental style", "longitudinal style", "approximation style"],
+      ["What is NOT included in the framework of investigation SLA?", "linguistic intake", "learner differences", "linguistic input", "linguistic output", "learning process"],
+      ["What type of motivation does NOT exist?", "peripheral", "task", "situational", "global", "instrumental"],
+      ["The teacher’s use of special clues or standard grammar use is:", "explicitness", "elaborateness", "interaction", "inferencing", "influencing"],
+      ["The teacher’s choice between offering the learners either brief description or highly structural explanation is:", "elaborateness", "explicitness", "profoundness", "strictness", "authoritativeness"],
+      ["The major classroom activity in TPR is:", "imperative drill", "making up dialogues", "narrating", "dictation", "reading aloud"],
+      ["Which method attends to structure and form more than meaning?", "audio-lingual", "communicative approach", "silent way", "community language learning", "natural"],
+      ["The out-of-class work learners do between lesson is called:", "homework", "project work", "exercises", "extra-curricular", "correction"],
+      ["The form of classroom interaction where learners work together part or all of the time is called:", "group work", "choral work", "dramatization", "frontal work", "independent work"],
+      ["Tasks are the organizing principle in:", "communicative approach", "grammar-translation method", "audio-lingual method", "TPR", "H. Palmer’s method"],
+      ["What kind of process is learning?", "conscious", "unconscious", "mechanical", "written", "oral"],
+      ["The emphasis in Communicative approach is on", "the process of communication", "mastery of the language forms", "learning rules", "enriching vocabulary", "drill and memorization"],
+      ["Which method teaches language through physical activity?", "TPR", "Suggestopedia", "Silent way", "Community language learning", "The Natural Approach"],
+      ["The method developed by Georgi Lozanov is called", "suggestopedia", "suggestive way", "suggestibility", "suggestivity", "suggestion"],
+      ["The stage of a lesson when a new language item is introduced to the learners is called:", "presentation", "presentational", "presentiment", "preservation", "presentable"],
+      ["The skill becomes automatic through:", "practice", "memorizing", "choral work", "much reading", "discussion"],
+      ["The information that learners get on their performance is called:", "feedback", "reaction", "criticism", "personalization", "cognition"],
+      ["The learning approach that asserts the central role of the “whole person” in the learning process is called:", "Humanistic", "Behaviourism", "Mentalism", "Imperative", "Dynamic"],
+      ["A system for the teaching of a language based on a particular theory of language and language learning is called:", "method", "approach", "technique", "syllabus", "curriculum"],
+      ["A formal test that is usually administered by some examining body is called:", "examination", "test", "control work", "composition", "evaluation"],
+      ["The process of working out the rules on the basis of examples is called:", "induction", "deduction", "inductee", "inducement", "indicative"],
+      ["Which comes second in grammar practice from accuracy to fluency:", "controlled drills", "awareness", "free sentence composition", "meaningful drills", "free discourse"],
+      ["In behaviorist approach the language is mastered through:", "learning patterns", "reading", "writing", "its function", "learning rules"],
+      ["The content of teaching pronunciation does NOT include:", "penmanship", "sounds of the English language", "rhythm", "stress", "intonation"],
+      ["A “lexical unit” means", "a single meaning unit", "vocabulary", "dictionary", "a list of words for learning", "a new word"],
+      ["Which component of communicative competence includes knowledge of language structure and language elements?", "linguistic", "pragmatic", "sociolinguistic", "strategic", "psycholinguistic"],
+      ["Which component of communicative competence includes ability to read, write, speak and comprehend spoken speech?", "pragmatic", "linguistic", "sociolinguistic", "grammatical", "psycholinguistic"],
+      ["Which component of communicative competence includes knowledge of accepted norms of behavior in the English-speaking countries?", "sociolinguistic", "pragmatic", "linguistic", "grammatical", "psycholinguistic"],
+      ["Ability to use appropriate strategies to interpret and construct texts is called:", "discourse competence", "pragmatic competence", "linguistic competence", "social competence", "strategic competence"],
+      ["Put these notions (approach, method, technique) in the hierarchical order beginning with the major one:", "approach, method, technique", "method, approach, technique", "technique, method, approach", "technique, approach, method", "method, technique, approach"],
+      ["To develop students’ mental abilities, intelligence, creative potential and imagination is:", "educational aim", "cultural aim", "practical aim", "concrete aim", "classical aim"],
+      ["To develop students’ knowledge about the culture of the people whose language they are learning is:", "cultural aim", "educational", "practical aim", "concrete aim", "classical aim"],
+      ["Communicative Methods of Language Teaching advocate:", "group work, information-gap tasks, pair-work", "chorus practice, repetitive drills, pair-work", "controlled frontal and individual exercises", "group work, tasks aimed at repetitive practice", "focus on grammatical accuracy"],
+      ["A branch of science that studies mechanisms of speech production and speech comprehension is called:", "psycholinguistics", "sociolinguistics", "language didactics", "anthropology", "neurolinguistics"],
+      ["Choose the advocates for the Natural Method :", "M. Berlitz, F. Gouin, M. Walter", "H. Sweet, W. Vietor", "H. Palmer", "Ch. Freis, R. Lado, H. Brooks", "I. Gruzitskaya, Z. Tsvetkova"],
+      ["Choose the advocates for the Audio-lingual Method:", "Ch. Freis, R. Lado, H. Brooks", "H. Sweet, W. Vietor, О. Jesperson", "M. Berlitz, F. Gouin, M. Walter", "H. Palmer", "I. Gruzitskaya, Z. Tsvetkova"],
+      ["Choose the advocates for the Audio-visual Method:", "R. Guberina, P.Rivenk, R. Michea", "H. Sweet, W. Vietor, О. Jesperson", "M. Berlitz, F. Gouin, M. Walter", "H. Palmer", "I. Gruzitskaya, Z. Tsvetkova"],
+      ["Phonetic exercises are divided into:", "recognition and reproduction exercises", "reading aloud and drilling", "demonstrational and articulatory", "group and frontal", "exercises with mirror and computer"],
+      ["Automated communicatively motivated correct use of grammar structures in oral speech is called:", "grammar habit", "grammar skill", "speaking habit", "lexical habit", "lexical skill"],
+      ["Exercises imitating natural communication using various skills refer to:", "communicative exercises", "semi-communicative exercises", "inguistic exercises", "lexical exercises", "exercises for developing habits"],
+      ["Exercises aimed at analyzing language elements refer to:", "linguistic exercises", "semi-communicative exercises", "communicative exercises", "lexical exercises", "exercises aimed at developing habits and skills"],
+      ["Re-write these sentences in the passive voice is an example of:", "linguistic exercises", "semi-communicative exercises", "communicative exercises", "lexical exercises", "exercises for developing habits"],
+      ["Answer the questions to the text is an example of :", "semi-communicative exercises", "communicative exercises", "lexical exercises", "exercises for developing habits", "linguistic exercises"],
+      ["Listen to the text and express your ideas on the topic is an example of:", "communicative exercises", "semi-communicative exercises", "linguistic exercises", "lexical exercises", "exercises for developing habits"],
+      ["Make up a dialogue according to the model is an example of:", "semi-communicative exercises", "communicative exercises", "linguistic exercises", "lexical exercises", "recognition exercises"],
+      ["Positive transition of skills in the mother tongue to the target language is called:", "transfer", "transit", "interference", "coherence", "transposition"],
+      ["Negative transition of knowledge of the mother tongue structure to the target language is called:", "interference", "transfer", "transit", "coherence", "transposition"],
+      ["This type of reading is aimed at getting a general idea of the text:", "skimming", "study", "scanning", "reading for details", "silent"],
+      ["This type of reading is aimed at finding specific information:", "scanning", "study", "skimming", "reading for detail", "silent"],
+      ["This type of reading is aimed at analyzing the target language elements:", "study", "scanning", "skimming", "reading for detail", "silent"],
+      ["This type of reading is aimed at understanding and analyzing all the information in the text:", "reading for detail", "scanning", "skimming", "extensive", "silent"],
+      ["Which of the following is the example of scanning:", "read the text to find Ann’s, Sam’s and Julie’s birthdays", "read the text and find all the verbs. Analyse the tense forms.", "look through the text and choose the best article", "finish reading the story at home", "read the text to find out exactly how the machine works."],
+      ["Which of the following is the example of skimming:", "look through the text and choose the best article", "read the text to find Ann’s, Sam’s and Julie’s birthdays", "read the text and find all the verbs. Analyse the tense forms.", "finish reading the story at home", "read the text to find out exactly how the machine works."],
+      ["Which of the following is the example of study reading:", "read the text and find all the verbs. Analyse the tense forms.", "look through the text and choose the best article", "read the text to find Ann’s, Sam’s and Julie’s birthdays", "finish reading the story at home", "read the text to find out exactly how the machine works."],
+      ["Which of the following is the example of reading for detail:", "read the text to find out exactly how the machine works.", "read the text and find all the verbs. Analyse the tense forms.", "look through the text and choose the best article", "read the text to find Ann’s, Sam’s and Julie’s birthdays", "finish reading the story at home"],
+      ["This type of reading is used for reading books, poems, magazines, etc. in your free time:", "extensive", "scanning", "skimming", "intensive", "silent"],
+      ["What are three stages of working with a text for reading:", "pre-reading, while-reading, after-reading", "doing vocabulary exercises, reading aloud, re-telling", "reading, translating, re-telling", "presenting new vocabulary, practicing grammar, making a plan of the text", "pre-reading, reading and re-telling"],
+      ["What are three stages of working with a text for listening:", "pre-listening, while-listening, after-listening", "vocabulary work, repeating after the speaker, re-telling the text", "listening, translating, acting out", "presenting new vocabulary, practicing grammar, making a plan of the text", "pre-listening, listening and re-telling"],
+      ["Look at the title of the text and guess what the text is about is an example of:", "pre-reading task", "while-reading task", "lexical task", "problem-solving task", "after-reading task"],
+      ["Look at the key words in the text and guess what the text is about is an example of:", "pre-reading task", "while-reading task", "lexical task", "problem-solving task", "after-reading task"],
+      ["What you think about the problem discussed in the audio text? is an example of:", "after-listening task", "while-listening task", "lexical task", "problem-solving task", "preparatory task"],
+      ["Think of your own ending to this story is an example of:", "after-reading task", "while-reading task", "lexical task", "problem-solving task", "preparatory task"],
+      ["A kind of activity in which learners exchange information that only one of them has is called:", "information gap", "interaction pattern", "information search", "informative dialogue", "preparatory task"],
+      ["Which of the writing subskills is practiced in the following activity: “Put your hand in the air and write d-o-g with your finger”?:", "forming letters", "spelling", "planning", "linking", "punctuating properly"],
+      ["Which of the writing subskills is practiced in the following activity: “This letter has no commas or full stops. Put them in the correct places”?", "punctuating properly", "forming letters", "spelling", "planning", "linking"],
+      ["Which of the writing subskills is practiced in the following activity: “Check your work for mistakes before you hand it in”?", "proof-reading", "forming letters", "spelling", "planning", "linking"],
+      ["Which of the writing subskills is practiced in the following activity: “Join these sentences by using because, after, while”?:", "linking", "punctuating properly", "forming letters", "spelling", "planning"],
+      ["Which of the writing subskills is practiced in the following activity: “Look at the list of ideas for a composition. Put them in the order you will use them in your composition”?:", "planning", "linking", "punctuating properly", "forming letters", "spelling"],
+      ["Making group collages, posters, video clips, exhibitions is an example of :", "project work", "communicative activities", "information gap", "role play", "Palmer’s method"],
+      ["Which of the technical aids is most suited for training pronunciation:", "computer", "flip chart", "realia", "projector", "microphone"],
+      ["Which of the following aids is most suited for presenting a fairy tale to young learners:", "dolls and puppets", "realia", "computer", "projector", "microphone"],
+      ["Which of the following aids is most suited for presenting new vocabulary:", "all these aids", "realia", "pictures", "demonstration", "interactive board"],
+      ["Activity in which learners can practice only the language they have just learnt:", "controlled practice", "free practice", "warm-up", "demonstration", "interaction"],
+      ["A silent period is a time when learners", "process the language", "do written work", "study the language", "listen to audio cassettes", "are unwilling to speak"],
+      ["These learners learn best through seeing:", "visual", "auditory", "kinesthetic", "reflective", "impulsive"],
+      ["These learners learn best through hearing:", "auditory", "visual", "kinesthetic", "reflective", "impulsive"],
+      ["These learners learn best through using the body:", "kinesthetic", "auditory", "visual", "reflective", "impulsive"],
+      ["These learners learn best through working with others:", "group", "visual", "reflective", "impulsive", "kinesthetic"],
+      ["These learners learn best through working alone:", "individual", "group", "reflective", "impulsive", "kinesthetic"],
+      ["These learners learn best when given time to consider choices:", "reflective", "group", "individual", "impulsive", "kinesthetic"],
+      ["These learners learn best when able to respond immediately:", "impulsive", "group", "individual", "reflective", "kinesthetic"],
+      ["This kind of activity is used to raise students’ energy and make them feel comfortable, usually at the beginning of the lesson:", "warm up", "information gap", "role play", "presentation", "free practice"],
+      ["Define the type of activity: “The teacher says a word and asks learners to repeat it”", "choral drill", "information gap", "role play", "game", "project work"],
+      ["Define the type of activity: “The teacher puts students in pairs and asks one of them to act as a tourist asking the way, and the other as a local person giving directions.”", "role play", "information gap", "choral drill", "game", "project work"],
+      ["What activity is the following: “The learners ask all their classmates their opinion about something and note it down.”", "survey", "information gap", "role play", "game", "project work"],
+      ["At the beginning of a course a teacher might give students a test to find out what they know and what they don’t know. This information will help him/her decide what to teach and in which areas learners need help.", "diagnostic test", "placement test", "formative assessment", "summative assessment", "proficiency test"],
+      ["When learners go to a language school or evening classes, the school might give learners a test to see what level of English learners have so that they could divide them into groups according to their level. This test is called:", "placement test", "diagnostic test", "formative assessment", "summative assessment", "proficiency test"],
+      ["At the end of a term or course, learners may be tested to see how well they have learnt the content of the course. This is called:", "summative assessment", "placement test", "diagnostic test", "formative assessment", "proficiency test"],
+      ["This type of assessment is used to determine learners’ level of English. It is not based on a course or a syllabus. TOEFL and IELTS are examples of such tests:", "proficiency test", "summative assessment", "placement test", "diagnostic test", "formative assessment"],
+      ["It is a collection of learners’ work which the learner creates by himself/herself throughout the course. Often, it contains teacher’s and/or peers’ comments. It can also be used for assessment.", "portfolio", "student’s book", "workbook", "teacher’s book", "individual copybook"],
+      ["Which of the following does NOT refer to supplementary materials:", "student’s book", "videos", "reference book", "online dictionary", "CD with additional texts for extensive reading"],
+      ["A type of test task when learners are to choose the correct variant from several options", "multiple choice task", "cloze test", "open test", "closed test", "subjective test"],
+      ["Which interaction pattern is most suited for written tests?", "individual work", "frontal work", "pair work", "small group work", "plenary work"],
+      ["Which interaction pattern is most suited for information gap activities?", "pair work", "individual work", "frontal work", "small group work", "plenary work"],
+      ["Which interaction pattern is most suited for role plays?", "pair work and group work", "individual work", "frontal work", "homework and whole class work", "plenary work"],
+      ["Which document determines the content of teaching English at secondary schools in Kazakhstan?", "State Standard of Education", "Program for Development in Education", "School standard", "Teachers’ Association Plan", "Local Department of Education"],
+      ["Which of the following branches of science has the LEAST connection to methodology?", "etymology", "didactics", "applied linguistics", "psychology", "psycholinguistics"],
+      ["Which of the following notions does NOT refer to methodology?", "science and art of teaching", "aims of teaching", "content of teaching", "methods of teaching", "teaching aids"],
+      ["The learning approach that asserts the central role of drills in the learning process is called", "Behaviourism", "Humanistic", "Mentalism", "Imperative", "Dynamic"],
+      ["The learning approach that asserts the central role of grammar rules in the learning process is called", "Mentalism", "Humanistic", "Behaviourism", "Imperative", "Dynamic"],
+      ["Individual work, pair work, plenary (class) work are called:", "interaction pattern", "information gap", "information search", "informative dialogue", "preparatory task"],
+      ["Which of the following competences listening does NOT include:", "professional", "grammatical", "sociolinguistic", "discourse", "strategic"],
+      ["What activity is the following: “The teacher puts students in pairs and asks one of them to act as a shop-keeper, and the other as a customer at a shop. They need to prepare a dialogue.”", "role play", "information gap", "choral drill", "game", "project work"],
+      ["Looking for bus # 21 route in the bus schedule is an example of", "scanning", "skimming", "study reading", "reading for detail", "extensive reading"],
+      ["Look through the text and choose the best title for it is an example of a task that teaches", "skimming", "scanning", "study reading", "reading for detail", "extensive reading"]
+    ];
+
+    // Normalize into objects with permanent id (1..289)
+    const QUESTIONS = RAW_QUESTIONS.map((item, idx) => ({
+      id: idx + 1,
+      question: item[0],
+      options: item.slice(1), // index 0 is ALWAYS the correct answer
+      correctIndex: 0
+    }));
+
+    const BLOCKS = [
+      { id: 1, title: "1-бөлім", range: "1–50", start: 0, end: 50, color: "from-indigo-500 to-blue-600" },
+      { id: 2, title: "2-бөлім", range: "51–100", start: 50, end: 100, color: "from-violet-500 to-purple-600" },
+      { id: 3, title: "3-бөлім", range: "101–150", start: 100, end: 150, color: "from-fuchsia-500 to-pink-600" },
+      { id: 4, title: "4-бөлім", range: "151–200", start: 150, end: 200, color: "from-emerald-500 to-teal-600" },
+      { id: 5, title: "5-бөлім", range: "201–250", start: 200, end: 250, color: "from-amber-500 to-orange-600" },
+      { id: 6, title: "6-бөлім", range: "251–289", start: 250, end: QUESTIONS.length, color: "from-rose-500 to-red-600" }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "elt_methodology_quiz_v1";
+    let state = {
+      theme: "dark",
+      sound: true,
+      globalMode: "study", // 'study' | 'exam'
+      blockScores: {},     // { blockId: bestPercent }
+      masteredIds: [],     // array of question ids answered correctly at least once
+      mistakeIds: [],      // array of question ids currently in mistakes list
+      bookmarkIds: []      // array of bookmarked question ids
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) { console.warn("Could not load state", e); }
+      applyTheme();
+      applySoundIcons();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn("Could not save state", e); }
+    }
+
+    // Active quiz session state
+    let session = {
+      title: "",
+      blockId: null,
+      mode: "study",
+      items: [],          // [{ id, question, shuffledOptions, correctShuffledIndex, selectedIndex }]
+      currentIndex: 0,
+      streak: 0,
+      seconds: 0,
+      timerInterval: null,
+      reviewFilter: "all"
+    };
+
+    // =========================================================================
+    // 3. WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(freq, duration = 0.12, type = "sine", vol = 0.08) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+    const soundClick = () => playTone(520, 0.06, "triangle", 0.05);
+    const soundCorrect = () => { playTone(587.33, 0.12, "sine", 0.08); setTimeout(() => playTone(880, 0.18, "sine", 0.08), 80); };
+    const soundWrong = () => { playTone(240, 0.15, "sawtooth", 0.06); setTimeout(() => playTone(180, 0.22, "sawtooth", 0.06), 100); };
+
+    // =========================================================================
+    // 4. UTILITIES
+    // =========================================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    // Theme & Sound
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+    }
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+      soundClick();
+    }
+    function applySoundIcons() {
+      document.getElementById("soundOnIcon").classList.toggle("hidden", !state.sound);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", state.sound);
+    }
+    function toggleSound() {
+      state.sound = !state.sound;
+      applySoundIcons();
+      saveState();
+      if (state.sound) soundClick();
+    }
+
+    // =========================================================================
+    // 5. HOME / DASHBOARD RENDERING
+    // =========================================================================
+    function setGlobalMode(mode) {
+      state.globalMode = mode;
+      saveState();
+      soundClick();
+      const sBtn = document.getElementById("modeStudyBtn");
+      const eBtn = document.getElementById("modeExamBtn");
+      if (mode === "study") {
+        sBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+        eBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        eBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+        sBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+      }
+    }
+
+    function renderHome() {
+      // Overall stats
+      const masteredCount = state.masteredIds.length;
+      document.getElementById("statMastered").textContent = `${masteredCount}/${QUESTIONS.length}`;
+      const scores = Object.values(state.blockScores);
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      document.getElementById("statAvgScore").textContent = `${avg}%`;
+      document.getElementById("statMistakes").textContent = state.mistakeIds.length;
+      document.getElementById("statBookmarks").textContent = state.bookmarkIds.length;
+      document.getElementById("mistakesCountBadge").textContent = state.mistakeIds.length;
+      document.getElementById("bookmarksCountBadge").textContent = state.bookmarkIds.length;
+
+      setGlobalMode(state.globalMode);
+
+      // Render 6 block cards
+      const grid = document.getElementById("blocksGrid");
+      grid.innerHTML = BLOCKS.map(b => {
+        const blockQs = QUESTIONS.slice(b.start, b.end);
+        const masteredInBlock = blockQs.filter(q => state.masteredIds.includes(q.id)).length;
+        const pct = Math.round((masteredInBlock / blockQs.length) * 100);
+        const best = state.blockScores[b.id];
+        return `
+          <div onclick="startBlockQuiz(${b.id})" class="group cursor-pointer glass rounded-3xl border border-slate-200/80 dark:border-slate-700/80 p-6 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-400/60 transition-all duration-300 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${b.color} flex items-center justify-center text-white font-extrabold text-lg shadow-lg group-hover:scale-105 transition-transform">
+                ${b.id}
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                ${b.range} (${blockQs.length} сұрақ)
+              </span>
+            </div>
+
+            <div>
+              <h4 class="text-lg font-extrabold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${b.title}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                ${best !== undefined ? `Үздік нәтиже: <strong class="text-emerald-600 dark:text-emerald-400">${best}%</strong>` : "Әлі тапсырылмаған"}
+              </p>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <span>Меңгерілуі</span>
+                <span>${masteredInBlock}/${blockQs.length} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r ${b.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Search
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const panel = document.getElementById("searchResultsPanel");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      clearBtn.classList.toggle("hidden", !q);
+      if (!q) {
+        panel.classList.add("hidden");
+        return;
+      }
+      const matches = QUESTIONS.filter(item =>
+        item.question.toLowerCase().includes(q) ||
+        item.options[0].toLowerCase().includes(q)
+      );
+      document.getElementById("searchCount").textContent = matches.length;
+      const list = document.getElementById("searchResultsList");
+      if (!matches.length) {
+        list.innerHTML = `<div class="p-4 rounded-2xl glass text-sm text-slate-500 text-center">Ештеңе табылмады.</div>`;
+      } else {
+        list.innerHTML = matches.slice(0, 30).map(item => `
+          <div class="p-4 rounded-2xl glass border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+            <div class="text-xs font-bold text-indigo-500">№${item.id}</div>
+            <div class="text-sm font-semibold">${item.question}</div>
+            <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">✓ ${item.options[0]}</div>
+          </div>
+        `).join("");
+      }
+      panel.classList.remove("hidden");
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      handleSearch("");
+    }
+
+    // =========================================================================
+    // 6. VIEW SWITCHING & QUIZ START
+    // =========================================================================
+    function showView(viewId) {
+      ["homeView", "quizView", "resultsView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("homeBtn").classList.toggle("hidden", viewId === "homeView");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stopTimer() {
+      if (session.timerInterval) {
+        clearInterval(session.timerInterval);
+        session.timerInterval = null;
+      }
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHome();
+      showView("homeView");
+    }
+
+    function confirmGoHome() {
+      if (!document.getElementById("quizView").classList.contains("hidden")) {
+        openConfirmModal("Тесттен шығу", "Ағымдағы тест аяқталмады. Басты бетке қайтуды қалайсыз ба?", () => {
+          closeConfirmModal();
+          goHome();
+        });
+      } else {
+        goHome();
+      }
+    }
+
+    function buildSessionItems(questionList) {
+      return questionList.map(q => {
+        const tagged = q.options.map((text, idx) => ({ text, isCorrect: idx === 0 }));
+        const shuffled = shuffleArray(tagged);
+        return {
+          id: q.id,
+          question: q.question,
+          shuffledOptions: shuffled.map(o => o.text),
+          correctShuffledIndex: shuffled.findIndex(o => o.isCorrect),
+          selectedIndex: null
+        };
+      });
+    }
+
+    function startQuiz(title, questionList, blockId = null) {
+      if (!questionList.length) {
+        showToast("Бұл бөлімде сұрақтар жоқ!");
+        return;
+      }
+      soundClick();
+      stopTimer();
+      session = {
+        title,
+        blockId,
+        mode: state.globalMode,
+        items: buildSessionItems(questionList),
+        currentIndex: 0,
+        streak: 0,
+        seconds: 0,
+        timerInterval: null,
+        reviewFilter: "all"
+      };
+
+      document.getElementById("quizTitleBadge").textContent = title;
+      document.getElementById("quizModeBadge").textContent = session.mode === "study" ? "📖 Оқу режимі" : "⏱ Емтихан режимі";
+      document.getElementById("totalQuestionsNum").textContent = session.items.length;
+      document.getElementById("quizTimer").textContent = "00:00";
+
+      session.timerInterval = setInterval(() => {
+        session.seconds++;
+        document.getElementById("quizTimer").textContent = formatTime(session.seconds);
+      }, 1000);
+
+      showView("quizView");
+      renderQuestion();
+    }
+
+    function startBlockQuiz(blockId) {
+      const b = BLOCKS.find(x => x.id === blockId);
+      startQuiz(b.title, QUESTIONS.slice(b.start, b.end), blockId);
+    }
+
+    function startRandomQuiz() {
+      startQuiz("Кездейсоқ 50", shuffleArray(QUESTIONS).slice(0, 50), null);
+    }
+
+    function startMistakesQuiz() {
+      const qs = QUESTIONS.filter(q => state.mistakeIds.includes(q.id));
+      if (!qs.length) {
+        showToast("Қазірше қателер тізімі бос! 🎉");
+        return;
+      }
+      startQuiz("Қатемен жұмыс", qs, null);
+    }
+
+    function startBookmarksQuiz() {
+      const qs = QUESTIONS.filter(q => state.bookmarkIds.includes(q.id));
+      if (!qs.length) {
+        showToast("Бетбелгілер тізімі бос!");
+        return;
+      }
+      startQuiz("Бетбелгілер", qs, null);
+    }
+
+    // =========================================================================
+    // 7. QUIZ RENDERING & INTERACTION
+    // =========================================================================
+    function renderQuestion() {
+      const item = session.items[session.currentIndex];
+      const total = session.items.length;
+      const answeredCount = session.items.filter(i => i.selectedIndex !== null).length;
+
+      document.getElementById("currentQuestionNum").textContent = session.currentIndex + 1;
+      document.getElementById("answeredProgressText").textContent = `Жауап берілді: ${answeredCount}`;
+      document.getElementById("quizProgressBar").style.width = `${((session.currentIndex + 1) / total) * 100}%`;
+      document.getElementById("originalQNumber").textContent = `БАЗАДАҒЫ №${item.id}`;
+      document.getElementById("questionText").textContent = item.question;
+
+      // Streak badge
+      const sBadge = document.getElementById("streakBadge");
+      if (session.mode === "study" && session.streak >= 2) {
+        sBadge.classList.remove("hidden");
+        document.getElementById("streakCount").textContent = session.streak;
+      } else {
+        sBadge.classList.add("hidden");
+      }
+
+      // Bookmark icon
+      const isBookmarked = state.bookmarkIds.includes(item.id);
+      const bmIcon = document.getElementById("bookmarkIcon");
+      bmIcon.setAttribute("fill", isBookmarked ? "currentColor" : "none");
+      bmIcon.className = isBookmarked ? "w-5 h-5 text-amber-400" : "w-5 h-5 text-slate-400";
+
+      // Options
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("optionsContainer");
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+
+      const isAnswered = item.selectedIndex !== null;
+      const isStudy = session.mode === "study";
+
+      container.innerHTML = item.shuffledOptions.map((opt, idx) => {
+        let cls = "border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20";
+        let badgeCls = "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+
+        if (isAnswered) {
+          if (isStudy) {
+            if (idx === item.correctShuffledIndex) {
+              cls = "border-emerald-500 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100";
+              badgeCls = "bg-emerald-500 text-white";
+            } else if (idx === item.selectedIndex) {
+              cls = "border-rose-500 bg-rose-500/10 text-rose-900 dark:text-rose-100";
+              badgeCls = "bg-rose-500 text-white";
+            } else {
+              cls = "border-slate-200/50 dark:border-slate-800 opacity-50";
+            }
+          } else {
+            if (idx === item.selectedIndex) {
+              cls = "border-indigo-500 bg-indigo-500/10 text-indigo-900 dark:text-indigo-100";
+              badgeCls = "bg-indigo-600 text-white";
+            }
+          }
+        }
+
+        return `
+          <button
+            onclick="selectOption(${idx})"
+            ${isStudy && isAnswered ? "disabled" : ""}
+            class="w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-center gap-3.5 ${cls} ${isStudy && isAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+          >
+            <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeCls}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (isStudy && isAnswered) {
+        const correct = item.selectedIndex === item.correctShuffledIndex;
+        feedbackBox.classList.remove("hidden");
+        if (correct) {
+          feedbackBox.className = "p-4 rounded-2xl text-sm font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+          feedbackBox.textContent = "✓ Дұрыс жауап! Керемет!";
+        } else {
+          feedbackBox.className = "p-4 rounded-2xl text-sm font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+          feedbackBox.textContent = `✕ Қате. Дұрыс жауап: ${item.shuffledOptions[item.correctShuffledIndex]}`;
+        }
+      }
+
+      // Nav buttons
+      document.getElementById("prevBtn").disabled = session.currentIndex === 0;
+      const isLast = session.currentIndex === total - 1;
+      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+      document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+    }
+
+    function selectOption(idx) {
+      const item = session.items[session.currentIndex];
+      if (session.mode === "study" && item.selectedIndex !== null) return;
+
+      item.selectedIndex = idx;
+      const isCorrect = idx === item.correctShuffledIndex;
+
+      if (session.mode === "study") {
+        const card = document.getElementById("questionCard");
+        card.classList.remove("animate-correct", "animate-wrong");
+        void card.offsetWidth;
+        if (isCorrect) {
+          soundCorrect();
+          session.streak++;
+          card.classList.add("animate-correct");
+        } else {
+          soundWrong();
+          session.streak = 0;
+          card.classList.add("animate-wrong");
+        }
+      } else {
+        soundClick();
+      }
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.items.length - 1) {
+        soundClick();
+        session.currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        soundClick();
+        session.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const item = session.items[session.currentIndex];
+      const idx = state.bookmarkIds.indexOf(item.id);
+      if (idx === -1) {
+        state.bookmarkIds.push(item.id);
+        showToast("Бетбелгіге қосылды ⭐");
+      } else {
+        state.bookmarkIds.splice(idx, 1);
+        showToast("Бетбелгіден өшірілді");
+      }
+      saveState();
+      soundClick();
+      renderQuestion();
+    }
+
+    // Navigator Drawer
+    function toggleNavigator() {
+      const modal = document.getElementById("navigatorModal");
+      const opening = modal.classList.contains("hidden");
+      if (opening) {
+        const grid = document.getElementById("navigatorGrid");
+        grid.innerHTML = session.items.map((item, i) => {
+          let cls = "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+          if (i === session.currentIndex) {
+            cls = "bg-indigo-600 text-white ring-2 ring-indigo-400";
+          } else if (item.selectedIndex !== null) {
+            if (session.mode === "study") {
+              cls = item.selectedIndex === item.correctShuffledIndex
+                ? "bg-emerald-500 text-white"
+                : "bg-rose-500 text-white";
+            } else {
+              cls = "bg-sky-500 text-white";
+            }
+          }
+          return `<button onclick="jumpToQuestion(${i})" class="h-9 rounded-xl text-xs font-bold transition-transform hover:scale-105 ${cls}">${i + 1}</button>`;
+        }).join("");
+      }
+      modal.classList.toggle("hidden");
+    }
+
+    function jumpToQuestion(i) {
+      session.currentIndex = i;
+      document.getElementById("navigatorModal").classList.add("hidden");
+      soundClick();
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // 8. FINISH & RESULTS
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      let correct = 0;
+      let wrong = 0;
+
+      session.items.forEach(item => {
+        if (item.selectedIndex === item.correctShuffledIndex) {
+          correct++;
+          if (!state.masteredIds.includes(item.id)) state.masteredIds.push(item.id);
+          state.mistakeIds = state.mistakeIds.filter(id => id !== item.id);
+        } else {
+          wrong++;
+          if (!state.mistakeIds.includes(item.id)) state.mistakeIds.push(item.id);
+        }
+      });
+
+      const pct = Math.round((correct / session.items.length) * 100);
+      if (session.blockId !== null) {
+        const prev = state.blockScores[session.blockId] || 0;
+        if (pct > prev) state.blockScores[session.blockId] = pct;
+      }
+      saveState();
+
+      // Update Results UI
+      document.getElementById("resultBlockTitle").textContent = session.title;
+      document.getElementById("resultPercent").textContent = `${pct}%`;
+      document.getElementById("resultCorrect").textContent = correct;
+      document.getElementById("resultWrong").textContent = wrong;
+      document.getElementById("resultTime").textContent = formatTime(session.seconds);
+
+      let grade = "D", headline = "Қайта қайталап көріңіз!";
+      if (pct >= 90) { grade = "A (Өте жақсы)"; headline = "Керемет нәтиже! 🎉"; }
+      else if (pct >= 75) { grade = "B (Жақсы)"; headline = "Өте жақсы дайындық! 👏"; }
+      else if (pct >= 50) { grade = "C (Қанағаттанарлық)"; headline = "Жақсы бастама! 👍"; }
+      document.getElementById("resultGrade").textContent = grade;
+      document.getElementById("resultHeadline").textContent = headline;
+
+      document.getElementById("retryWrongBtn").classList.toggle("hidden", wrong === 0);
+
+      showView("resultsView");
+      setTimeout(() => {
+        const circ = 326.73;
+        document.getElementById("scoreCircle").style.strokeDashoffset = circ - (circ * pct) / 100;
+      }, 100);
+
+      filterReview("all");
+      if (pct >= 50) soundCorrect();
+    }
+
+    function filterReview(type) {
+      session.reviewFilter = type;
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === type;
+        btn.className = active
+          ? "review-filter-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white"
+          : "review-filter-btn px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white";
+      });
+
+      const list = document.getElementById("reviewList");
+      const filtered = session.items.filter(item => {
+        const isCorrect = item.selectedIndex === item.correctShuffledIndex;
+        if (type === "correct") return isCorrect;
+        if (type === "wrong") return !isCorrect;
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="p-6 rounded-2xl glass text-center text-sm text-slate-500">Бұл сүзгі бойынша сұрақтар жоқ.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const isCorrect = item.selectedIndex === item.correctShuffledIndex;
+        const userText = item.selectedIndex !== null ? item.shuffledOptions[item.selectedIndex] : "Жауап берілмеді";
+        const correctText = item.shuffledOptions[item.correctShuffledIndex];
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl glass border ${isCorrect ? 'border-emerald-500/30' : 'border-rose-500/30'} space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-400">№${item.id}</span>
+              <span class="${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                ${isCorrect ? '✓ Дұрыс' : '✕ Қате'}
+              </span>
+            </div>
+            <div class="text-sm font-semibold">${item.question}</div>
+            ${!isCorrect ? `<div class="text-xs text-rose-500">Сіздің жауабыңыз: ${userText}</div>` : ''}
+            <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Дұрыс жауап: ${correctText}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function retryCurrentQuiz() {
+      const ids = session.items.map(i => i.id);
+      const qs = QUESTIONS.filter(q => ids.includes(q.id));
+      startQuiz(session.title, qs, session.blockId);
+    }
+
+    function retryWrongFromResults() {
+      const wrongIds = session.items
+        .filter(i => i.selectedIndex !== i.correctShuffledIndex)
+        .map(i => i.id);
+      const qs = QUESTIONS.filter(q => wrongIds.includes(q.id));
+      startQuiz("Қателерді түзету", qs, null);
+    }
+
+    // Confirm modal helpers
+    let _confirmCallback = null;
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      _confirmCallback = onOk;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      _confirmCallback = null;
+    }
+    document.getElementById("confirmOkBtn").onclick = () => {
+      if (_confirmCallback) _confirmCallback();
+    };
+
+    function openResetModal() {
+      openConfirmModal(
+        "Прогресті тазалау",
+        "Барлық сақталған нәтижелер, қателер және бетбелгілер өшіріледі. Жалғастырасыз ба?",
+        () => {
+          state.blockScores = {};
+          state.masteredIds = [];
+          state.mistakeIds = [];
+          state.bookmarkIds = [];
+          saveState();
+          closeConfirmModal();
+          renderHome();
+          showToast("Прогресс тазаланды!");
+        }
+      );
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("quizView").classList.contains("hidden")) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < session.items[session.currentIndex].shuffledOptions.length) selectOption(idx);
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
+        if (session.currentIndex < session.items.length - 1) nextQuestion();
+        else finishQuiz();
+      } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+      }
+    });
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
+```
